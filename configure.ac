@@ -684,6 +684,14 @@ if test "x${have_openpmd}" = xyes; then
 fi
 AM_CONDITIONAL(HAVE_OPENPMD, [test "x${have_openpmd}" = xyes])
 
+hdf5_examples=yes
+AC_ARG_ENABLE([hdf5-examples],
+   [AS_HELP_STRING([--disable-hdf5-examples],
+                   [Disable hdf5 examples. @<:@default: enabled@:>@])],
+   [hdf5_examples=${enableval}], [hdf5_examples=yes]
+)
+AM_CONDITIONAL(HDF5_EXAMPLES, [test "x${hdf5_examples}" = xyes])
+
 dnl Configuration Date
 dnl Note that command 'date' is not portable across Unix platforms
 if test "x$SOURCE_DATE_EPOCH" != x ; then

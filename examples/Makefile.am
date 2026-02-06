@@ -58,9 +58,13 @@ SH_LOG_COMPILER =
 
 TESTS = $(TESTPROGRAMS)
 
-C_SUBDIRS = hdf5_examples
+C_SUBDIRS =
 
-DIST_SUBDIRS = $(C_SUBDIRS) 
+if HDF5_EXAMPLES
+    C_SUBDIRS += hdf5_examples
+endif
+
+DIST_SUBDIRS = hdf5_examples
 
 SUBDIRS = . $(C_SUBDIRS)
 
